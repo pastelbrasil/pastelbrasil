@@ -1,23 +1,37 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
+import { HeroSection } from "@/components/home/HeroSection";
+import { HighlightsSection } from "@/components/home/HighlightsSection";
+import { LocationSection } from "@/components/home/LocationSection";
+import { OfferSection } from "@/components/home/OfferSection";
+import { StorySection } from "@/components/home/StorySection";
+
+const TITLE = "Pastel Brasil — Restaurante Brasileiro em Valença do Minho";
+const DESCRIPTION =
+  "Pastéis artesanais fritos na hora, picanha, feijoada e açaí na Av. Miguel Dantas 85, em Valença do Minho. Reservas e encomendas pelo WhatsApp.";
+
 export const Route = createFileRoute("/")({
-  component: Index,
+  head: () => ({
+    meta: [
+      { title: TITLE },
+      { name: "description", content: DESCRIPTION },
+      { property: "og:title", content: TITLE },
+      { property: "og:description", content: DESCRIPTION },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary_large_image" },
+    ],
+  }),
+  component: HomePage,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
-function Index() {
+function HomePage() {
   return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
+    <>
+      <HeroSection />
+      <OfferSection />
+      <StorySection />
+      <HighlightsSection />
+      <LocationSection />
+    </>
   );
 }

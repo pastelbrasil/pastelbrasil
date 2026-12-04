@@ -52,3 +52,11 @@ belong to this project, so change one only when the user asks for a different
 standard. Only Oxlint loads `tools/oxlint/`, `@cloudflare/oxlint-config`,
 `@oxlint/plugins` and `oxlint-tsgolint`, so keep them even when a tool reports
 them unused.
+
+## Project structure
+
+- Restaurant facts (address, phone, WhatsApp, social links, nav and legal link lists) live in `src/lib/site.ts`; components read them from there so a change happens once.
+- Build WhatsApp links with `whatsappUrl()` from `src/lib/site.ts`, never a hand-written `wa.me` URL, so the number and message encoding stay consistent.
+- Shared shell pieces (`Navbar`, `Footer`, `Logo`, `PlaceholderPage`) are in `src/components/site/`; each page's sections get a folder named after the page (`src/components/home/`). Navbar and Footer render once in `src/routes/__root.tsx`, so routes return only their `<section>`s.
+- CTAs use the `brand`, `gold` and `navyOutline` variants of `Button`; do not restyle buttons inline.
+- Site copy is pt-PT; `<html lang="pt-PT">`.
