@@ -68,8 +68,8 @@ export const PRATOS_INICIAIS: ReadonlyArray<PratoDoDia> = [
     id: "churrasco-no-prato",
     nome: "Churrasco no Prato",
     descricao:
-      "Porção de arroz, feijão tropeiro, vinagrete, linguiça calabresa cortada e uma porção de carne assada cortada.",
-    preco: 13,
+      "Porção de arroz, feijão tropeiro, vinagrete, linguiça calabresa cortada e uma porção de carne assada cortada. Acompanha 1 refrigerante lata + café.",
+    preco: 10,
     imagem: DISH_IMAGES.churrascoNoPrato,
     dias: [6],
     ativo: true,
