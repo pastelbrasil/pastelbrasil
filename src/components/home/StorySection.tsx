@@ -36,7 +36,7 @@ export function StorySection(): JSX.Element {
           />
           <img
             src={mascotsAsset.url}
-            alt="Os mascotes Fezinho e Juquinhas, de avental, a acenar com um sorriso"
+            alt="Os mascotes Fezin e Juquinhas, de avental, a acenar com um sorriso"
             width={485}
             height={694}
             loading="lazy"
@@ -50,7 +50,7 @@ export function StorySection(): JSX.Element {
         <div>
           <p className="font-script text-xl text-crisp">Os seus anfitriões</p>
           <h2 id="anfitrioes-titulo" className="mt-2 text-3xl font-extrabold text-navy sm:text-4xl">
-            Conheça o Fezinho e a Juquinhas
+            Conheça o Fezin e a Juquinhas
           </h2>
           <p className="mt-4 text-base leading-relaxed text-foreground/80">
             São eles que dão as boas-vindas a quem entra no Pastel Brasil. Com um sorriso e um
