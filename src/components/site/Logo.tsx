@@ -1,6 +1,6 @@
 import type { JSX } from "react";
 
-import logoAsset from "@/assets/pastel-brasil-logo.webp.asset.json";
+import { DISH_FALLBACKS, DISH_IMAGES } from "@/data/heroSlides";
 import { cn } from "@/lib/utils";
 
 interface LogoProps {
@@ -11,12 +11,19 @@ interface LogoProps {
 export function Logo({ className, priority = false }: LogoProps): JSX.Element {
   return (
     <img
-      src={logoAsset.url}
-      alt="Pastel Brasil"
-      width={637}
+      src={DISH_IMAGES.churrascoNoPrato}
+      alt="Pastel Brasil — Churrasco no Prato"
+      width={640}
       height={640}
       loading={priority ? "eager" : "lazy"}
-      className={cn("h-14 w-auto", className)}
+      onError={(event) => {
+        const img = event.currentTarget;
+        if (img.dataset.fallback !== "1") {
+          img.dataset.fallback = "1";
+          img.src = DISH_FALLBACKS.churrascoNoPrato;
+        }
+      }}
+      className={cn("aspect-square h-14 w-auto rounded-full object-cover shadow-soft", className)}
     />
   );
 }
