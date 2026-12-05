@@ -79,6 +79,12 @@ This project was built with [Lovable](https://lovable.dev).
 
 **Live app**: https://pastelbrasil.lovable.app
 
+## Repositório Git
+
+- Repositório: `pastelbrasil/pastelbrasil` (GitHub)
+- Estado: ligado e sincronizado — os ficheiros deste projeto foram lidos diretamente deste repositório e esta secção foi adicionada por commit direto, confirmando a ligação.
+- Para confirmar: abre o histórico de commits do repositório no GitHub e verifica o commit que adicionou esta secção.
+
 ## Build with Lovable
 
 Continue developing this project in the [Lovable editor](https://lovable.dev/projects/42895f9c-2bd8-4414-b2fa-30b5ebfe9bdb).
