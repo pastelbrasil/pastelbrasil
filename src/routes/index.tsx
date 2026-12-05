@@ -4,6 +4,7 @@ import { HeroSection } from "@/components/home/HeroSection";
 import { HighlightsSection } from "@/components/home/HighlightsSection";
 import { LocationSection } from "@/components/home/LocationSection";
 import { OfferSection } from "@/components/home/OfferSection";
+import { PratoDoDiaSection } from "@/components/home/PratoDoDiaSection";
 import { StorySection } from "@/components/home/StorySection";
 
 const TITLE = "Pastel Brasil — Restaurante Brasileiro em Valença do Minho";
@@ -29,6 +30,7 @@ function HomePage() {
     <>
       <HeroSection />
       <OfferSection />
+      <PratoDoDiaSection />
       <StorySection />
       <HighlightsSection />
       <LocationSection />
