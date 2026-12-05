@@ -11,7 +11,7 @@ const OFFERS = [
   {
     icon: Beef,
     title: "Pratos do Dia & Executivos",
-    text: "Picanha suculenta, feijoada tradicional e pratos caseiros diários.",
+    text: "Churrasco no Prato, feijoada tradicional e pratos caseiros diários.",
     tone: "bg-accent text-accent-foreground",
   },
   {

@@ -2,12 +2,20 @@ import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 import type { JSX } from "react";
 
-import acaiNaTigela from "@/assets/acai-na-tigela.jpg";
 import pastelCarneQueijo from "@/assets/pastel-carne-queijo.jpg";
-import picanhaBrasileira from "@/assets/picanha-brasileira.jpg";
 import { Button } from "@/components/ui/button";
+import { DISH_FALLBACKS, DISH_IMAGES } from "@/data/heroSlides";
 
-const HIGHLIGHTS = [
+interface Highlight {
+  image: string;
+  fallback?: string;
+  alt: string;
+  tag: string;
+  title: string;
+  text: string;
+}
+
+const HIGHLIGHTS: Highlight[] = [
   {
     image: pastelCarneQueijo,
     alt: "Pastel de carne com queijo aberto ao meio, com o queijo a derreter",
@@ -16,15 +24,24 @@ const HIGHLIGHTS = [
     text: "Massa estaladiça, carne bem temperada e queijo a derreter.",
   },
   {
-    image: picanhaBrasileira,
-    alt: "Picanha fatiada numa tábua, com arroz, feijão preto, farofa e vinagrete",
+    image: DISH_IMAGES.churrascoNoPrato,
+    fallback: DISH_FALLBACKS.churrascoNoPrato,
+    alt: "Churrasco no prato com arroz, feijão tropeiro, vinagrete, linguiça calabresa cortada e carne assada cortada",
     tag: "Prato Principal",
-    title: "Picanha à Brasileira",
-    text: "Grelhada no ponto, com arroz, feijão, farofa e vinagrete.",
+    title: "Churrasco no Prato",
+    text: "Um prato com porção de arroz, feijão tropeiro, vinagrete, linguiça calabresa cortada e uma porção de carne assada cortada.",
   },
   {
-    image: acaiNaTigela,
-    alt: "Tigela de açaí com banana, morango e granola",
+    image: DISH_IMAGES.feijoada,
+    alt: "Feijoada brasileira com feijão preto e carnes, servida com arroz, couve e laranja",
+    tag: "Prato Tradicional",
+    title: "Feijoada Tradicional",
+    text: "Feijão preto com carnes, acompanhado de arroz, couve e laranja.",
+  },
+  {
+    image: DISH_IMAGES.acai,
+    fallback: DISH_FALLBACKS.acai,
+    alt: "Açaí na tigela, cremoso e roxo, com granola e fruta por cima",
     tag: "Sobremesa",
     title: "Açaí na Tigela",
     text: "Cremoso e bem fresco, com fruta e granola por cima.",
@@ -57,7 +74,7 @@ export function HighlightsSection(): JSX.Element {
           </Button>
         </div>
 
-        <ul className="mt-12 grid gap-6 md:grid-cols-3">
+        <ul className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {HIGHLIGHTS.map((item) => (
             <li
               key={item.title}
@@ -70,6 +87,13 @@ export function HighlightsSection(): JSX.Element {
                   width={1024}
                   height={768}
                   loading="lazy"
+                  onError={(event) => {
+                    const img = event.currentTarget;
+                    if (item.fallback && img.dataset.fallback !== "1") {
+                      img.dataset.fallback = "1";
+                      img.src = item.fallback;
+                    }
+                  }}
                   className="aspect-[4/3] w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
                 <span className="absolute top-4 left-4 rounded-full bg-gold px-3 py-1 text-xs font-bold text-navy">

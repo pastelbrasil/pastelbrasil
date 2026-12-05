@@ -1,4 +1,6 @@
+import acaiNaTigela from "@/assets/acai-na-tigela.jpg";
 import heroPasteis from "@/assets/hero-pasteis.jpg";
+import picanhaBrasileira from "@/assets/picanha-brasileira.jpg";
 
 export interface HeroSlide {
   readonly id: string;
@@ -8,7 +10,23 @@ export interface HeroSlide {
   readonly phrase: string;
   readonly image: string;
   readonly alt: string;
+  /** Imagem usada se a principal não carregar. */
+  readonly fallback?: string;
 }
+
+/** Imagens reais dos pratos (Wikimedia Commons). Substitua por fotos próprias do restaurante quando quiser. */
+export const DISH_IMAGES = {
+  feijoada:
+    "https://commons.wikimedia.org/wiki/Special:FilePath/Feijoada%20%C3%A0%20brasileira%20-02.jpg?width=1920",
+  acai: "https://commons.wikimedia.org/wiki/Special:FilePath/A%C3%A7a%C3%AD%20na%20tigela.jpg?width=1920",
+  churrascoNoPrato:
+    "https://commons.wikimedia.org/wiki/Special:FilePath/Churrasco%20no%20prato.jpg?width=1920",
+} as const;
+
+export const DISH_FALLBACKS = {
+  acai: acaiNaTigela,
+  churrascoNoPrato: picanhaBrasileira,
+} as const;
 
 /**
  * Slides do hero da página inicial.
@@ -32,30 +50,29 @@ export const HERO_SLIDES: ReadonlyArray<HeroSlide> = [
     highlight: "Taça",
     phrase:
       "Açaí bem gelado e cremoso, com granola, fruta fresca e os toppings que quiser. O doce perfeito para qualquer hora.",
-    image:
-      "https://images.unsplash.com/photo-1590301157890-4810ed352733?auto=format&fit=crop&w=1920&q=80",
-    alt: "Taça de açaí cremoso com granola, banana e frutos vermelhos por cima",
+    image: DISH_IMAGES.acai,
+    fallback: DISH_FALLBACKS.acai,
+    alt: "Açaí na tigela, cremoso e roxo, com granola e fruta por cima",
   },
   {
-    id: "picanha",
-    eyebrow: "Grelhados Brasileiros",
-    title: "Picanha Suculenta, Sabor de",
+    id: "churrasco-no-prato",
+    eyebrow: "Churrasco no Prato",
+    title: "Churrasco no Prato, Sabor de",
     highlight: "Verdade",
     phrase:
-      "Carne no ponto, arroz, feijão e farofa como manda a tradição. Venha matar saudades do churrasco brasileiro.",
-    image:
-      "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=1920&q=80",
-    alt: "Carne grelhada suculenta servida numa tábua de madeira",
+      "Um prato com porção de arroz, feijão tropeiro, vinagrete, linguiça calabresa cortada e uma porção de carne assada cortada. Venha matar saudades do churrasco brasileiro.",
+    image: DISH_IMAGES.churrascoNoPrato,
+    fallback: DISH_FALLBACKS.churrascoNoPrato,
+    alt: "Churrasco no prato com arroz, feijão tropeiro, vinagrete, linguiça calabresa cortada e carne assada cortada",
   },
   {
-    id: "pratos",
-    eyebrow: "Pratos Caseiros",
-    title: "Comida de Casa, Feita com",
+    id: "feijoada",
+    eyebrow: "Feijoada Tradicional",
+    title: "Feijoada de Verdade, Feita com",
     highlight: "Carinho",
     phrase:
-      "Feijoada, pratos do dia e receitas de família servidos num ambiente acolhedor. Aqui, cada visita sabe a casa.",
-    image:
-      "https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1920&q=80",
-    alt: "Prato caseiro colorido servido na mesa do restaurante",
+      "Feijão preto cozido lentamente com carnes, servido com arroz, couve e laranja. Aqui, cada visita sabe a casa.",
+    image: DISH_IMAGES.feijoada,
+    alt: "Feijoada brasileira com feijão preto e carnes, servida com arroz, couve e laranja",
   },
 ];

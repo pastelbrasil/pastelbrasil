@@ -101,6 +101,13 @@ export function HeroSection(): JSX.Element {
                     height={1080}
                     loading={index === 0 ? "eager" : "lazy"}
                     fetchPriority={index === 0 ? "high" : "auto"}
+                    onError={(event) => {
+                      const img = event.currentTarget;
+                      if (slide.fallback && img.dataset.fallback !== "1") {
+                        img.dataset.fallback = "1";
+                        img.src = slide.fallback;
+                      }
+                    }}
                     className={cn(
                       "absolute inset-0 h-full w-full object-cover transition-transform duration-[6000ms] ease-out motion-reduce:transition-none",
                       active ? "scale-105" : "scale-100",
