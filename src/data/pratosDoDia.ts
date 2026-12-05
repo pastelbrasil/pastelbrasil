@@ -34,6 +34,7 @@ export const PRATOS_INICIAIS: ReadonlyArray<PratoDoDia> = [
     descricao:
       "Frango cremoso com natas e cogumelos, servido com arroz branco e batata palha estaladiça.",
     preco: 9.5,
+    imagem: DISH_IMAGES.strogonoffDeFrango,
     dias: [1],
     ativo: true,
   },
@@ -43,6 +44,7 @@ export const PRATOS_INICIAIS: ReadonlyArray<PratoDoDia> = [
     descricao:
       "Bife grelhado com cebola salteada, arroz, feijão, salada e batata frita. O prato feito à moda brasileira.",
     preco: 10,
+    imagem: DISH_IMAGES.bifeAcebolado,
     dias: [2],
     ativo: true,
   },
@@ -52,6 +54,7 @@ export const PRATOS_INICIAIS: ReadonlyArray<PratoDoDia> = [
     descricao:
       "Carne seca desfiada coberta com puré de mandioca e queijo gratinado no forno.",
     preco: 11,
+    imagem: DISH_IMAGES.escondidinho,
     dias: [4],
     ativo: true,
   },
@@ -61,6 +64,7 @@ export const PRATOS_INICIAIS: ReadonlyArray<PratoDoDia> = [
     descricao:
       "Peixe cozinhado em leite de coco, azeite de dendê, pimentos e coentros, com arroz e pirão.",
     preco: 13.5,
+    imagem: DISH_IMAGES.moqueca,
     dias: [5],
     ativo: true,
   },

@@ -1,11 +1,12 @@
 import { useCallback, useEffect, useState } from "react";
 
+import { DISH_FALLBACKS, DISH_IMAGE_CANDIDATES } from "@/data/heroSlides";
 import { PRATOS_INICIAIS, type PratoDoDia } from "@/data/pratosDoDia";
 
 export const STORAGE_KEY = "pastel-brasil:pratos-do-dia";
 const EVENTO_ATUALIZACAO = "pastel-brasil:pratos-atualizados";
 
-/** Logo do Pastel Brasil usado quando a imagem do prato não carrega. */
+/** Logo do Pastel Brasil (não é usado como foto de prato). */
 export const LOGO_FALLBACK =
   "/__l5e/assets-v1/22a06654-b3a1-4d1d-b886-4ee58999149b/pastel-brasil-logo.webp";
 
@@ -80,24 +81,54 @@ function limparImagem(valor: unknown): string | undefined {
     return undefined;
   }
   const texto = valor.trim();
-  return texto === "" ? undefined : texto;
+  if (texto === "" || texto === LOGO_FALLBACK) {
+    return undefined;
+  }
+  return texto;
+}
+
+function normalizar(texto: string): string {
+  return texto
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
+
+const PALAVRAS_PRATO: ReadonlyArray<{ chaves: ReadonlyArray<string>; id: string }> = [
+  { chaves: ["feijoada"], id: "feijoada" },
+  { chaves: ["strogonoff", "estrogonofe", "stroganoff"], id: "strogonoff-de-frango" },
+  { chaves: ["acebolado", "bife"], id: "bife-acebolado" },
+  { chaves: ["escondidinho"], id: "escondidinho-de-carne-seca" },
+  { chaves: ["moqueca"], id: "moqueca-de-peixe" },
+  { chaves: ["churrasco", "picanha"], id: "churrasco-no-prato" },
+  { chaves: ["acai"], id: "acai" },
+  { chaves: ["pastel", "pasteis"], id: "pasteis" },
+];
+
+function candidatosPorNome(nome: string): ReadonlyArray<string> {
+  const n = normalizar(nome);
+  const encontrado = PALAVRAS_PRATO.find((item) => item.chaves.some((c) => n.includes(c)));
+  return encontrado ? (DISH_IMAGE_CANDIDATES[encontrado.id] ?? []) : [];
 }
 
 /**
- * Lista ordenada de imagens a tentar para um prato:
- * 1) imagem guardada; 2) imagem do exemplo com o mesmo id; 3) logo do Pastel Brasil.
+ * Lista ordenada de fotos a tentar para um prato (sempre fotos de pratos, nunca o logo):
+ * 1) imagem guardada; 2) imagem do exemplo com o mesmo id; 3) fotos alternativas do mesmo prato;
+ * 4) fotos pelo nome do prato; 5) foto local de prato.
  */
 export function imagensDoPrato(prato: PratoDoDia): string[] {
   const lista: string[] = [];
-  const propria = limparImagem(prato.imagem);
-  if (propria) {
-    lista.push(propria);
-  }
-  const exemplo = limparImagem(PRATOS_INICIAIS.find((p) => p.id === prato.id)?.imagem);
-  if (exemplo && !lista.includes(exemplo)) {
-    lista.push(exemplo);
-  }
-  lista.push(LOGO_FALLBACK);
+  const adicionar = (valor: unknown) => {
+    const limpo = limparImagem(valor);
+    if (limpo && !lista.includes(limpo)) {
+      lista.push(limpo);
+    }
+  };
+  adicionar(prato.imagem);
+  adicionar(PRATOS_INICIAIS.find((p) => p.id === prato.id)?.imagem);
+  (DISH_IMAGE_CANDIDATES[prato.id] ?? []).forEach(adicionar);
+  candidatosPorNome(prato.nome).forEach(adicionar);
+  adicionar(DISH_FALLBACKS.generico);
   return lista;
 }
 

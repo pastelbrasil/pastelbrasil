@@ -3,7 +3,7 @@ import { CalendarDays, MessageCircle, UtensilsCrossed } from "lucide-react";
 import { useEffect, useRef, useState, type JSX } from "react";
 
 import type { PratoDoDia } from "@/data/pratosDoDia";
-import { formatarPreco, imagensDoPrato, LOGO_FALLBACK } from "@/lib/pratoDoDia";
+import { formatarPreco, imagensDoPrato } from "@/lib/pratoDoDia";
 import { whatsappUrl } from "@/lib/site";
 
 interface PratoDoDiaCardProps {
@@ -41,25 +41,17 @@ function PratoImagem({ candidatos, nome }: PratoImagemProps): JSX.Element {
     );
   }
 
-  const eLogo = src === LOGO_FALLBACK;
-
   return (
-    <div className={`absolute inset-0 ${eLogo ? "flex items-center justify-center bg-accent p-8" : ""}`}>
-      <img
-        ref={ref}
-        key={src}
-        src={src}
-        alt={eLogo ? `${nome} — Pastel Brasil` : `${nome} — prato do dia do Pastel Brasil`}
-        decoding="async"
-        referrerPolicy="no-referrer"
-        onError={avancar}
-        className={
-          eLogo
-            ? "max-h-full max-w-[70%] object-contain"
-            : "absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-105"
-        }
-      />
-    </div>
+    <img
+      ref={ref}
+      key={src}
+      src={src}
+      alt={`${nome} — prato do dia do Pastel Brasil`}
+      decoding="async"
+      referrerPolicy="no-referrer"
+      onError={avancar}
+      className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-105"
+    />
   );
 }
 

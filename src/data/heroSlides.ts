@@ -14,19 +14,62 @@ export interface HeroSlide {
   readonly fallback?: string;
 }
 
+const WIKI = "https://commons.wikimedia.org/wiki/Special:FilePath/";
+
+function wiki(ficheiro: string): string {
+  return `${WIKI}${encodeURIComponent(ficheiro)}?width=1280`;
+}
+
 /** Imagens reais dos pratos (Wikimedia Commons). Substitua por fotos próprias do restaurante quando quiser. */
 export const DISH_IMAGES = {
-  feijoada:
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Feijoada%20%C3%A0%20brasileira%20-02.jpg?width=1920",
-  acai: "https://commons.wikimedia.org/wiki/Special:FilePath/A%C3%A7a%C3%AD%20na%20tigela.jpg?width=1920",
-  churrascoNoPrato:
-    "https://commons.wikimedia.org/wiki/Special:FilePath/Churrasco%20no%20prato.jpg?width=1920",
+  feijoada: wiki("Feijoada à brasileira -02.jpg"),
+  acai: wiki("Açaí na tigela.jpg"),
+  churrascoNoPrato: wiki("Churrasco no prato.jpg"),
+  strogonoffDeFrango: wiki("Strogonoff de frango.jpg"),
+  bifeAcebolado: wiki("Bife acebolado.jpg"),
+  escondidinho: wiki("Escondidinho de carne seca.jpg"),
+  moqueca: wiki("Moqueca de peixe.jpg"),
 } as const;
 
+/** Fotos locais de pratos, usadas se as imagens externas não carregarem. */
 export const DISH_FALLBACKS = {
   acai: acaiNaTigela,
   churrascoNoPrato: picanhaBrasileira,
+  feijoada: picanhaBrasileira,
+  generico: picanhaBrasileira,
 } as const;
+
+/**
+ * Lista de fotos a tentar por prato (por ordem). Sempre fotos de pratos, nunca o logo.
+ */
+export const DISH_IMAGE_CANDIDATES: Readonly<Record<string, ReadonlyArray<string>>> = {
+  feijoada: [DISH_IMAGES.feijoada, wiki("Feijoada.jpg"), wiki("Feijoada 01.jpg")],
+  "strogonoff-de-frango": [
+    DISH_IMAGES.strogonoffDeFrango,
+    wiki("Estrogonofe de frango.jpg"),
+    wiki("Strogonoff.jpg"),
+    wiki("Beef Stroganoff.jpg"),
+  ],
+  "bife-acebolado": [
+    DISH_IMAGES.bifeAcebolado,
+    wiki("Bife acebolado com arroz e feijão.jpg"),
+    wiki("Prato feito.jpg"),
+  ],
+  "escondidinho-de-carne-seca": [
+    DISH_IMAGES.escondidinho,
+    wiki("Escondidinho.jpg"),
+    wiki("Escondidinho de carne seca com mandioca.jpg"),
+  ],
+  "moqueca-de-peixe": [
+    DISH_IMAGES.moqueca,
+    wiki("Moqueca.jpg"),
+    wiki("Moqueca capixaba.jpg"),
+    wiki("Moqueca baiana.jpg"),
+  ],
+  "churrasco-no-prato": [DISH_IMAGES.churrascoNoPrato, picanhaBrasileira],
+  acai: [DISH_IMAGES.acai, acaiNaTigela],
+  pasteis: [heroPasteis],
+};
 
 /**
  * Slides do hero da página inicial.
@@ -73,6 +116,7 @@ export const HERO_SLIDES: ReadonlyArray<HeroSlide> = [
     phrase:
       "Feijão preto cozido lentamente com carnes, servido com arroz, couve e laranja. Aqui, cada visita sabe a casa.",
     image: DISH_IMAGES.feijoada,
+    fallback: DISH_FALLBACKS.feijoada,
     alt: "Feijoada brasileira com feijão preto e carnes, servida com arroz, couve e laranja",
   },
 ];
