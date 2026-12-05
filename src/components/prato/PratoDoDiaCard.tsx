@@ -1,9 +1,9 @@
 import { Link } from "@tanstack/react-router";
 import { CalendarDays, MessageCircle, UtensilsCrossed } from "lucide-react";
-import type { JSX } from "react";
+import { useEffect, useRef, useState, type JSX } from "react";
 
 import type { PratoDoDia } from "@/data/pratosDoDia";
-import { formatarPreco } from "@/lib/pratoDoDia";
+import { formatarPreco, imagensDoPrato, LOGO_FALLBACK } from "@/lib/pratoDoDia";
 import { whatsappUrl } from "@/lib/site";
 
 interface PratoDoDiaCardProps {
@@ -12,12 +12,65 @@ interface PratoDoDiaCardProps {
   destaque?: boolean;
 }
 
+interface PratoImagemProps {
+  candidatos: string[];
+  nome: string;
+}
+
+function PratoImagem({ candidatos, nome }: PratoImagemProps): JSX.Element {
+  const [indice, setIndice] = useState(0);
+  const ref = useRef<HTMLImageElement>(null);
+  const src = candidatos[indice];
+
+  function avancar() {
+    setIndice((i) => i + 1);
+  }
+
+  useEffect(() => {
+    const img = ref.current;
+    if (img && img.complete && img.naturalWidth === 0) {
+      setIndice((i) => i + 1);
+    }
+  }, [src]);
+
+  if (!src) {
+    return (
+      <div className="absolute inset-0 flex items-center justify-center bg-accent text-accent-foreground">
+        <UtensilsCrossed className="size-12" aria-hidden="true" />
+      </div>
+    );
+  }
+
+  const eLogo = src === LOGO_FALLBACK;
+
+  return (
+    <div className={`absolute inset-0 ${eLogo ? "flex items-center justify-center bg-accent p-8" : ""}`}>
+      <img
+        ref={ref}
+        key={src}
+        src={src}
+        alt={eLogo ? `${nome} — Pastel Brasil` : `${nome} — prato do dia do Pastel Brasil`}
+        decoding="async"
+        referrerPolicy="no-referrer"
+        onError={avancar}
+        className={
+          eLogo
+            ? "max-h-full max-w-[70%] object-contain"
+            : "absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-105"
+        }
+      />
+    </div>
+  );
+}
+
 export function PratoDoDiaCard({
   prato,
   diaLabel,
   destaque = false,
 }: PratoDoDiaCardProps): JSX.Element {
   const mensagem = `Olá! Gostaria de encomendar o prato do dia: ${prato.nome}.`;
+  const candidatos = imagensDoPrato(prato);
+  const chaveImagem = `${prato.id}|${candidatos.join("|")}`;
 
   return (
     <article
@@ -26,18 +79,7 @@ export function PratoDoDiaCard({
       <div
         className={`relative overflow-hidden bg-muted ${destaque ? "aspect-[4/3] md:aspect-auto md:min-h-80" : "aspect-[16/10]"}`}
       >
-        {prato.imagem ? (
-          <img
-            src={prato.imagem}
-            alt={`${prato.nome} — prato do dia do Pastel Brasil`}
-            loading="lazy"
-            className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-105"
-          />
-        ) : (
-          <div className="absolute inset-0 flex items-center justify-center bg-accent text-accent-foreground">
-            <UtensilsCrossed className="size-12" aria-hidden="true" />
-          </div>
-        )}
+        <PratoImagem key={chaveImagem} candidatos={candidatos} nome={prato.nome} />
         {diaLabel ? (
           <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-gold px-3 py-1 text-xs font-bold text-navy shadow-soft">
             <CalendarDays className="size-3.5" aria-hidden="true" />

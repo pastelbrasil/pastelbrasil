@@ -5,6 +5,10 @@ import { PRATOS_INICIAIS, type PratoDoDia } from "@/data/pratosDoDia";
 export const STORAGE_KEY = "pastel-brasil:pratos-do-dia";
 const EVENTO_ATUALIZACAO = "pastel-brasil:pratos-atualizados";
 
+/** Logo do Pastel Brasil usado quando a imagem do prato não carrega. */
+export const LOGO_FALLBACK =
+  "/__l5e/assets-v1/22a06654-b3a1-4d1d-b886-4ee58999149b/pastel-brasil-logo.webp";
+
 export interface DiaSemana {
   readonly valor: number;
   readonly nome: string;
@@ -71,6 +75,32 @@ export function formatarPreco(valor: number): string {
   return formatadorPreco.format(valor);
 }
 
+function limparImagem(valor: unknown): string | undefined {
+  if (typeof valor !== "string") {
+    return undefined;
+  }
+  const texto = valor.trim();
+  return texto === "" ? undefined : texto;
+}
+
+/**
+ * Lista ordenada de imagens a tentar para um prato:
+ * 1) imagem guardada; 2) imagem do exemplo com o mesmo id; 3) logo do Pastel Brasil.
+ */
+export function imagensDoPrato(prato: PratoDoDia): string[] {
+  const lista: string[] = [];
+  const propria = limparImagem(prato.imagem);
+  if (propria) {
+    lista.push(propria);
+  }
+  const exemplo = limparImagem(PRATOS_INICIAIS.find((p) => p.id === prato.id)?.imagem);
+  if (exemplo && !lista.includes(exemplo)) {
+    lista.push(exemplo);
+  }
+  lista.push(LOGO_FALLBACK);
+  return lista;
+}
+
 export function copiarExemplos(): PratoDoDia[] {
   return PRATOS_INICIAIS.map((p) => ({ ...p, dias: [...p.dias] }));
 }
@@ -88,7 +118,7 @@ function ePrato(valor: unknown): valor is PratoDoDia {
     typeof p.ativo === "boolean" &&
     Array.isArray(p.dias) &&
     p.dias.every((d: unknown) => typeof d === "number" && d >= 0 && d <= 6) &&
-    (p.imagem === undefined || typeof p.imagem === "string")
+    (p.imagem === undefined || p.imagem === null || typeof p.imagem === "string")
   );
 }
 
@@ -106,7 +136,7 @@ export function carregarPratos(): PratoDoDia[] {
     if (!Array.isArray(dados)) {
       return copiarExemplos();
     }
-    return dados.filter(ePrato);
+    return dados.filter(ePrato).map((p) => ({ ...p, imagem: limparImagem(p.imagem) }));
   } catch {
     return copiarExemplos();
   }
