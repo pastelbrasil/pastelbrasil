@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 
 import { DISH_FALLBACKS, DISH_IMAGE_CANDIDATES } from "@/data/heroSlides";
 import { PRATOS_INICIAIS, type PratoDoDia } from "@/data/pratosDoDia";
+import { isClosedWeekday } from "@/lib/site";
 
 export const STORAGE_KEY = "pastel-brasil:pratos-do-dia";
 const EVENTO_ATUALIZACAO = "pastel-brasil:pratos-atualizados";
@@ -26,6 +27,16 @@ export const DIAS_SEMANA: ReadonlyArray<DiaSemana> = [
   { valor: 6, nome: "Sábado", curto: "Sáb" },
   { valor: 0, nome: "Domingo", curto: "Dom" },
 ];
+
+/** Dias em que o restaurante funciona (segunda a sábado). */
+export const DIAS_ABERTOS: ReadonlyArray<DiaSemana> = DIAS_SEMANA.filter(
+  (d) => !isClosedWeekday(d.valor),
+);
+
+/** Domingo é fechado. */
+export function eDiaFechado(dia: number): boolean {
+  return isClosedWeekday(dia);
+}
 
 export function nomeDoDia(dia: number): string {
   return DIAS_SEMANA.find((d) => d.valor === dia)?.nome ?? "";
@@ -55,11 +66,14 @@ export function getDiaLisboa(date: Date = new Date()): number {
   }
 }
 
-/** Primeiro prato ativo associado ao dia indicado. */
+/** Primeiro prato ativo associado ao dia indicado. Em dias fechados (domingo) não há prato. */
 export function getPratoPorDia(
   pratos: ReadonlyArray<PratoDoDia>,
   dia: number,
 ): PratoDoDia | undefined {
+  if (eDiaFechado(dia)) {
+    return undefined;
+  }
   return pratos.find((p) => p.ativo && p.dias.includes(dia));
 }
 

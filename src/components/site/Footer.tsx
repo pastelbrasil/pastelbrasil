@@ -1,11 +1,11 @@
 import { Link } from "@tanstack/react-router";
-import { Camera, ExternalLink, MapPin, Phone } from "lucide-react";
+import { Camera, Clock, ExternalLink, MapPin, Phone } from "lucide-react";
 import type { JSX } from "react";
 import { toast } from "sonner";
 
 import { Logo } from "@/components/site/Logo";
 import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
-import { LEGAL_ITEMS, NAV_ITEMS, SITE, whatsappUrl } from "@/lib/site";
+import { LEGAL_ITEMS, NAV_ITEMS, OPENING_HOURS, SITE, whatsappUrl } from "@/lib/site";
 
 const LINK_CLASS = "text-navy-foreground/75 transition-colors hover:text-gold";
 const HEADING_CLASS = "font-display text-base font-bold text-navy-foreground";
@@ -73,6 +73,22 @@ export function Footer(): JSX.Element {
               >
                 Falar pelo WhatsApp
               </a>
+            </li>
+            <li className="flex gap-3">
+              <Clock className="mt-0.5 size-4 shrink-0 text-gold" aria-hidden="true" />
+              <div className="text-navy-foreground/75">
+                <span className="block font-semibold text-navy-foreground">
+                  {OPENING_HOURS.openDaysLabel}
+                </span>
+                {OPENING_HOURS.slots.map((slot) => (
+                  <span key={slot.label} className="block">
+                    {slot.label}: {slot.time}
+                  </span>
+                ))}
+                <span className="mt-1 block font-semibold text-navy-foreground">
+                  {OPENING_HOURS.closedDayLabel}: {OPENING_HOURS.closedLabel}
+                </span>
+              </div>
             </li>
           </ul>
         </div>

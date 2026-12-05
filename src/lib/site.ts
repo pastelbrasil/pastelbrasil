@@ -41,6 +41,26 @@ export const SITE = {
     "https://www.google.com/maps/search/?api=1&query=Pastel+Brasil%2C+Av.+Miguel+Dantas+85%2C+4930-678+Valen%C3%A7a",
 } as const;
 
+/**
+ * Horário de funcionamento: funciona de segunda a sábado, domingo é fechado.
+ * Dias seguem Date.getDay (0 = domingo).
+ */
+export const OPENING_HOURS = {
+  openDaysLabel: "Segunda a Sábado",
+  closedDayLabel: "Domingo",
+  closedLabel: "Fechado",
+  slots: [
+    { label: "Almoço", time: "12h00 – 15h00" },
+    { label: "Jantar", time: "18h00 – 22h00" },
+  ],
+  closedWeekdays: [0],
+} as const;
+
+/** Indica se o restaurante está fechado no dia da semana indicado (0 = domingo). */
+export function isClosedWeekday(day: number): boolean {
+  return (OPENING_HOURS.closedWeekdays as ReadonlyArray<number>).includes(day);
+}
+
 export const WHATSAPP_MESSAGES = {
   reservation: "Olá! Gostaria de fazer uma reserva no Pastel Brasil.",
   order: "Olá! Gostaria de fazer uma encomenda no Pastel Brasil.",

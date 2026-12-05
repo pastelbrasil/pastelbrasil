@@ -3,12 +3,7 @@ import type { JSX } from "react";
 
 import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
 import { Button } from "@/components/ui/button";
-import { SITE, WHATSAPP_MESSAGES, whatsappUrl } from "@/lib/site";
-
-const HOURS = [
-  { label: "Almoço", time: "12h00 – 15h00" },
-  { label: "Jantar", time: "18h00 – 22h00" },
-];
+import { OPENING_HOURS, SITE, WHATSAPP_MESSAGES, whatsappUrl } from "@/lib/site";
 
 export function LocationSection(): JSX.Element {
   return (
@@ -92,13 +87,24 @@ export function LocationSection(): JSX.Element {
               </span>
               <h3 className="text-2xl font-extrabold">Horário</h3>
             </div>
-            <dl className="mt-8 divide-y divide-navy-foreground/15">
-              {HOURS.map((slot) => (
+            <p className="mt-6 text-sm font-semibold uppercase tracking-wide text-gold">
+              {OPENING_HOURS.openDaysLabel}
+            </p>
+            <dl className="mt-2 divide-y divide-navy-foreground/15">
+              {OPENING_HOURS.slots.map((slot) => (
                 <div key={slot.label} className="flex items-center justify-between gap-4 py-4">
                   <dt className="text-base font-medium text-navy-foreground/80">{slot.label}</dt>
                   <dd className="font-display text-xl font-bold text-gold">{slot.time}</dd>
                 </div>
               ))}
+              <div className="flex items-center justify-between gap-4 py-4">
+                <dt className="text-base font-medium text-navy-foreground/80">
+                  {OPENING_HOURS.closedDayLabel}
+                </dt>
+                <dd className="font-display text-xl font-bold text-navy-foreground/70">
+                  {OPENING_HOURS.closedLabel}
+                </dd>
+              </div>
             </dl>
             <p className="mt-6 text-sm leading-relaxed text-navy-foreground/70">
               Para grupos ou encomendas, fale connosco pelo WhatsApp com antecedência.
