@@ -43,7 +43,7 @@ function Page() {
           <p className="font-script text-xl text-gold">Fresco todos os dias</p>
           <h1 className="mt-2 text-4xl font-extrabold sm:text-5xl">Prato do Dia</h1>
           <p className="mx-auto mt-4 max-w-2xl text-base leading-relaxed text-navy-foreground/80">
-            Cada dia da semana tem o seu prato caseiro brasileiro. Consulte o prato de hoje e
+            Cada dia da semana temos o seu prato predileto. Consulte o prato de hoje e
             planeie já a sua próxima visita ao Pastel Brasil.
           </p>
         </div>
