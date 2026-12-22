@@ -3,7 +3,6 @@ import { Clock, MapPin, Phone, Send, Mail, User, MessageSquare, CheckCircle2 } f
 import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 
-import { PlaceholderPage } from "@/components/site/PlaceholderPage";
 import { WhatsAppIcon } from "@/components/site/WhatsAppIcon";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -67,15 +66,20 @@ function Page() {
   }
 
   return (
-    <>
-      <PlaceholderPage
-        eyebrow="Fale connosco"
-        title="Contactos & Reservas"
-        description="Morada, horários, formulário de mensagem direta e formas rápidas de falar com o Pastel Brasil."
-      />
+    <div className="py-12 sm:py-20">
+      <div className="container-site">
+        {/* Cabeçalho da página de contactos */}
+        <div className="mx-auto max-w-2xl text-center mb-12 sm:mb-16">
+          <p className="font-script text-xl text-crisp">Fale connosco</p>
+          <h1 className="mt-2 text-4xl font-extrabold text-navy sm:text-5xl">
+            Contactos & Reservas
+          </h1>
+          <p className="mt-4 text-base leading-relaxed text-muted-foreground">
+            Envie-nos a sua mensagem, faça a sua reserva ou encomenda, ou consulte a nossa morada e horário em Valença do Minho.
+          </p>
+        </div>
 
-      <section aria-labelledby="contactos-conteudo" className="pb-16 sm:pb-24">
-        <div className="container-site">
+        <section aria-labelledby="contactos-conteudo">
           <div className="grid gap-12 lg:grid-cols-[1.1fr_1fr] items-start">
             {/* Formulário de Contacto */}
             <div className="rounded-3xl border border-border bg-card p-7 shadow-lift sm:p-10">
@@ -269,8 +273,8 @@ function Page() {
               </div>
             </div>
           </div>
-        </div>
-      </section>
-    </>
+        </section>
+      </div>
+    </div>
   );
 }
